@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Hydration History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 bg-light-surface-container-low/40">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">History</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Offline records synced</p>
+      </div>
+      <a href="../reports/Reports.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm hover:bg-pearl-cream-warm">
+        <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" aria-hidden="true">analytics</span>
+        <span data-design-text-token="label-sm">Reports</span>
+      </a>
+    </header>
+
+    <div class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Monthly Calendar Card -->
+      <section aria-label="Monthly hydration calendar" class="rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">December 2026</h2>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+              <span data-design-text-token="label-sm">Goal</span>
+            </span>
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-tertiary border border-ocean-teal-deep inline-block"></span>
+              <span data-design-text-token="label-sm">Partial</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">M</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">W</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">F</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">S</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">S</span>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs"></div>
+      </section>
+
+      <!-- Selected Day Dated Intake Records -->
+      <section aria-label="Selected day intake records" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="selected-date-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dec 25 · 1,450 ml</h2>
+          <span id="selected-date-pct" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm tabular-nums">73%</span>
+        </div>
+
+        <ul id="day-records-list" class="flex flex-col gap-gutter-sm"></ul>
+      </section>
+    </div>
+
+    <!-- Consistent Minimal Translucent Bottom Navigation -->
+    <footer class="px-page-margin pt-gutter-md flex justify-center">
+      <nav aria-label="Primary navigation" class="w-full max-w-xs rounded-full bg-seafoam-mist/85 border border-light-outline-variant px-gutter-xl py-gutter-sm shadow-sm flex items-center justify-between">
+        <a href="../home/AquaPulseHome.html" aria-label="Sanctuary Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+        </a>
+        <a href="../history/History.html" aria-label="Hydration History" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+        </a>
+        <a href="../achievements/Achievements.html" aria-label="Achievements" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+        </a>
+        <a href="../profile/ProfileSettings.html" aria-label="Profile &amp; Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const sampleLogs = {
+        21: { total: 2100, records: [{ time: '09:00 AM', label: 'Morning Bottle', ml: 600 }, { time: '01:15 PM', label: 'Lunch Glass', ml: 500 }, { time: '06:00 PM', label: 'Gym Refill', ml: 1000 }] },
+        22: { total: 2000, records: [{ time: '08:30 AM', label: 'Morning Glass', ml: 500 }, { time: '12:40 PM', label: 'Lecture Bottle', ml: 750 }, { time: '05:20 PM', label: 'Evening Tea', ml: 750 }] },
+        23: { total: 1650, records: [{ time: '10:00 AM', label: 'Campus Bottle', ml: 650 }, { time: '03:10 PM', label: 'Study Refill', ml: 1000 }] },
+        24: { total: 2050, records: [{ time: '08:45 AM', label: 'Morning Glass', ml: 550 }, { time: '02:00 PM', label: 'Library Bottle', ml: 800 }, { time: '07:30 PM', label: 'Dinner Water', ml: 700 }] },
+        25: { total: 1450, records: [{ time: '08:15 AM', label: 'Morning Glass', ml: 250 }, { time: '10:30 AM', label: 'Lecture Hall Bottle', ml: 500 }, { time: '01:20 PM', label: 'Library Refill', ml: 450 }, { time: '03:45 PM', label: 'Afternoon Sip', ml: 250 }] }
+      };
+
+      let selectedDay = 25;
+      const grid = document.getElementById('calendar-grid');
+      const titleEl = document.getElementById('selected-date-title');
+      const pctEl = document.getElementById('selected-date-pct');
+      const listEl = document.getElementById('day-records-list');
+
+      function renderCalendar() {
+        grid.innerHTML = '';
+        // Dec 1, 2026 is Tuesday (1 empty Mon slot)
+        const empty = document.createElement('div');
+        grid.appendChild(empty);
+
+        for (let d = 1; d <= 31; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const info = sampleLogs[d];
+          const isSelected = d === selectedDay;
+          let dotClass = 'bg-light-surface-container-low text-light-on-surface';
+          if (isSelected) {
+            dotClass = 'bg-light-primary text-light-on-primary shadow-sm';
+          } else if (info && info.total >= 2000) {
+            dotClass = 'bg-light-secondary text-light-on-secondary';
+          } else if (info) {
+            dotClass = 'bg-light-tertiary text-light-on-tertiary';
+          }
+          btn.className = 'h-9 rounded-full font-label text-label-sm tabular-nums flex items-center justify-center transition-transform active:scale-95 ' + dotClass;
+          btn.textContent = String(d);
+          btn.addEventListener('click', function () {
+            selectedDay = d;
+            renderCalendar();
+            renderDayDetails();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderDayDetails() {
+        const info = sampleLogs[selectedDay] || { total: 1800, records: [{ time: '09:30 AM', label: 'Campus Bottle', ml: 600 }, { time: '02:15 PM', label: 'Library Refill', ml: 600 }, { time: '07:00 PM', label: 'Evening Glass', ml: 600 }] };
+        const pct = Math.min(100, Math.round((info.total / 2000) * 100));
+        titleEl.textContent = 'Dec ' + selectedDay + ' · ' + info.total.toLocaleString('en-US') + ' ml';
+        pctEl.textContent = pct + '%';
+
+        listEl.innerHTML = '';
+        info.records.forEach(function (rec) {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+              '<span class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-primary">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>' +
+              '</span>' +
+              '<div class="flex flex-col">' +
+                '<span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">' + rec.label + '</span>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">' + rec.time + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">+' + rec.ml + ' ml</span>';
+          listEl.appendChild(li);
+        });
+      }
+
+      renderCalendar();
+      renderDayDetails();
+    })();
+  </script>
+
+
+</body></html>

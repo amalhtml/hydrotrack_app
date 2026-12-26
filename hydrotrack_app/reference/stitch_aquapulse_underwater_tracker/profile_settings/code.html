@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 bg-light-surface-container-low/40">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Profile &amp; Settings</h1>
+      <span id="sync-chip" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">cloud_done</span>
+        <span data-design-text-token="label-sm">Synced</span>
+      </span>
+    </header>
+
+    <div class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Student Identity Card -->
+      <section aria-label="Student profile" class="rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-secondary/60 border border-light-outline-variant flex items-center justify-center shrink-0">
+          <svg class="w-12 h-11" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="60" cy="52" rx="32" ry="24" fill="#A5E9E5" stroke="#00363B" stroke-width="3"></ellipse>
+            <ellipse cx="42" cy="57" rx="4.5" ry="2.8" fill="#FFF0C2"></ellipse>
+            <ellipse cx="78" cy="57" rx="4.5" ry="2.8" fill="#FFF0C2"></ellipse>
+            <circle cx="47" cy="49" r="3.8" fill="#00363B"></circle>
+            <circle cx="73" cy="49" r="3.8" fill="#00363B"></circle>
+            <path d="M53 58C57 62 63 62 67 58" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="profile-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Maya Lin</h2>
+          <p id="profile-email" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">maya.lin@pacific.edu</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Companion: Pip (Axolotl)</span>
+        </div>
+      </section>
+
+      <!-- Editable Hydration Goal -->
+      <section aria-label="Daily hydration goal" class="rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily Goal</h2>
+          <span id="goal-saved-badge" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Saved!</span>
+        </div>
+
+        <form id="goal-form" class="flex items-center gap-gutter-sm">
+          <input id="goal-input" type="number" min="800" max="5000" step="100" value="2000" class="flex-1 px-4 py-2.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums">
+          <button type="submit" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-ocean-teal-dark">
+            <span data-design-text-token="label-lg">Update</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Settings Links & Offline Resync -->
+      <section aria-label="App settings" class="flex flex-col gap-gutter-sm">
+        <a href="../reminders/Reminders.html" class="flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant hover:bg-light-surface-container-low">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Reminders &amp; Schedules</span>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <button id="resync-btn" type="button" class="flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant hover:bg-light-surface-container-low text-left">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">sync</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Offline Data &amp; Resync</span>
+              <span id="resync-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">All records backed up locally</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">refresh</span>
+        </button>
+
+        <a href="../auth/Authentication.html" class="flex items-center justify-between p-gutter-md rounded-lg bg-light-tertiary border border-pearl-cream-warm hover:bg-pearl-cream-warm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-ocean-teal-deep" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-tertiary">Log Out</span>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-ocean-teal-deep" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <footer class="px-page-margin pt-gutter-md flex justify-center">
+      <nav aria-label="Primary navigation" class="w-full max-w-xs rounded-full bg-seafoam-mist/85 border border-light-outline-variant px-gutter-xl py-gutter-sm shadow-sm flex items-center justify-between">
+        <a href="../home/AquaPulseHome.html" aria-label="Sanctuary Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+        </a>
+        <a href="../history/History.html" aria-label="Hydration History" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+        </a>
+        <a href="../achievements/Achievements.html" aria-label="Achievements" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+        </a>
+        <a href="../profile/ProfileSettings.html" aria-label="Profile &amp; Settings" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const goalForm = document.getElementById('goal-form');
+      const goalInput = document.getElementById('goal-input');
+      const goalSaved = document.getElementById('goal-saved-badge');
+      const resyncBtn = document.getElementById('resync-btn');
+      const resyncStatus = document.getElementById('resync-status');
+
+      goalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = parseInt(goalInput.value, 10);
+        if (isNaN(val) || val < 800 || val > 5000) return;
+        try {
+          localStorage.setItem('aquapulse_goal', String(val));
+        } catch (err) {}
+        goalSaved.removeAttribute('hidden');
+        setTimeout(function () { goalSaved.setAttribute('hidden', ''); }, 1800);
+      });
+
+      resyncBtn.addEventListener('click', function () {
+        resyncStatus.textContent = 'Resyncing offline cache...';
+        setTimeout(function () {
+          resyncStatus.textContent = 'Resynced just now · All records up to date';
+        }, 450);
+      });
+    })();
+  </script>
+
+
+</body></html>

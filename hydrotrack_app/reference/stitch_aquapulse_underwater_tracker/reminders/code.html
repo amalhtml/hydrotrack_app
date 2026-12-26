@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Reminders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 bg-light-surface-container-low/40">
+      <a href="../profile/ProfileSettings.html" aria-label="Back to Profile &amp; Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-seafoam-mist border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reminders</h1>
+      <button id="test-notif-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm hover:bg-pearl-cream-warm">
+        <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" aria-hidden="true">notifications_active</span>
+        <span data-design-text-token="label-sm">Test</span>
+      </button>
+    </header>
+
+    <div class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Simulated Notification Banner -->
+      <div id="notif-toast" hidden role="status" class="p-gutter-md rounded-xl bg-light-primary text-light-on-primary shadow-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md">Pip says: Time for a 250 ml sip between classes!</p>
+        </div>
+        <button id="dismiss-toast-btn" type="button" aria-label="Dismiss notification" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-ocean-teal-dark">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Recurring Interval Selector -->
+      <section aria-label="Recurring hydration interval" class="rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recurring Interval</h2>
+          <span id="interval-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Every 90 min</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button data-interval="Every 60 min" type="button" class="interval-btn py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm">1 hour</button>
+          <button data-interval="Every 90 min" type="button" class="interval-btn py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">1.5 hours</button>
+          <button data-interval="Every 120 min" type="button" class="interval-btn py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm">2 hours</button>
+        </div>
+      </section>
+
+      <!-- Custom Campus Schedules -->
+      <section aria-label="Custom reminder schedules" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Campus Schedules</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Morning Kickoff</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">08:00 AM · Before first lecture</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
+          </label>
+
+          <label class="flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Midday Library Refill</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">01:00 PM · Study break</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
+          </label>
+
+          <label class="flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Afternoon Boost</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">04:15 PM · Lab / Gym prep</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
+          </label>
+
+          <label class="flex items-center justify-between p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Quiet Hours (Sleep Mode)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">10:30 PM – 07:30 AM</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Add Custom Reminder Form -->
+      <section aria-label="Add custom reminder" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Add Custom Time</h2>
+        <form id="add-reminder-form" class="flex flex-wrap items-center gap-gutter-sm">
+          <input id="new-reminder-time" type="time" value="18:30" class="px-3 py-2.5 rounded-full bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums shrink-0">
+          <input id="new-reminder-label" type="text" placeholder="Evening stretch" class="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md">
+          <button type="submit" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-ocean-teal-dark shrink-0">
+            <span data-design-text-token="label-lg">Save</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const intervalBtns = document.querySelectorAll('.interval-btn');
+      const intervalStatus = document.getElementById('interval-status');
+      const testNotifBtn = document.getElementById('test-notif-btn');
+      const notifToast = document.getElementById('notif-toast');
+      const dismissToastBtn = document.getElementById('dismiss-toast-btn');
+
+      intervalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          intervalBtns.forEach(function (b) {
+            b.className = 'interval-btn py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm';
+          });
+          btn.className = 'interval-btn py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+          intervalStatus.textContent = btn.getAttribute('data-interval');
+        });
+      });
+
+      testNotifBtn.addEventListener('click', function () {
+        notifToast.removeAttribute('hidden');
+      });
+
+      dismissToastBtn.addEventListener('click', function () {
+        notifToast.setAttribute('hidden', '');
+      });
+
+      document.getElementById('add-reminder-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        notifToast.querySelector('p').textContent = 'Custom reminder saved for ' + document.getElementById('new-reminder-time').value + '!';
+        notifToast.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

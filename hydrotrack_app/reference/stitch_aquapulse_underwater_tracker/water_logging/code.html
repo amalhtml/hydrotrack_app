@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Water Logging</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 bg-light-surface-container-low/40">
+      <a href="../home/AquaPulseHome.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-seafoam-mist border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Water Logging</h1>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" aria-hidden="true">cloud_done</span>
+        <span data-design-text-token="label-sm">Synced</span>
+      </span>
+    </header>
+
+    <div class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Daily Intake Summary Pill -->
+      <section aria-label="Today&#39;s hydration total" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Today&#39;s Total</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span id="log-total-ml" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">1,450 ml</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">/ 2,000 ml</span>
+          </div>
+          <p id="log-remaining" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">550 ml remaining</p>
+        </div>
+
+        <!-- Mini 2D Cartoon Pip cheering -->
+        <div class="w-16 h-16 rounded-full bg-seafoam-mist border border-light-outline-variant flex items-center justify-center shrink-0">
+          <svg class="w-12 h-11" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="60" cy="52" rx="32" ry="24" fill="#A5E9E5" stroke="#00363B" stroke-width="3"></ellipse>
+            <ellipse cx="42" cy="57" rx="4.5" ry="2.8" fill="#FFF0C2"></ellipse>
+            <ellipse cx="78" cy="57" rx="4.5" ry="2.8" fill="#FFF0C2"></ellipse>
+            <circle cx="47" cy="49" r="3.8" fill="#00363B"></circle>
+            <circle cx="73" cy="49" r="3.8" fill="#00363B"></circle>
+            <path d="M53 58C57 62 63 62 67 58" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Preset Amounts -->
+      <section aria-label="Quick preset amounts" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Quick Presets</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button data-amount="150" data-label="Small Sip" type="button" class="preset-add-btn flex items-center gap-gutter-md p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <span class="w-10 h-10 rounded-full bg-light-secondary/60 flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+            </span>
+            <div class="flex flex-col items-start">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">+150 ml</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Small Sip</span>
+            </div>
+          </button>
+
+          <button data-amount="250" data-label="Campus Glass" type="button" class="preset-add-btn flex items-center gap-gutter-md p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <span class="w-10 h-10 rounded-full bg-light-secondary/60 flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_drink</span>
+            </span>
+            <div class="flex flex-col items-start">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">+250 ml</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Campus Glass</span>
+            </div>
+          </button>
+
+          <button data-amount="350" data-label="Thermos Mug" type="button" class="preset-add-btn flex items-center gap-gutter-md p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <span class="w-10 h-10 rounded-full bg-light-secondary/60 flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+            </span>
+            <div class="flex flex-col items-start">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">+350 ml</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Thermos Mug</span>
+            </div>
+          </button>
+
+          <button data-amount="500" data-label="Water Bottle" type="button" class="preset-add-btn flex items-center gap-gutter-md p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <span class="w-10 h-10 rounded-full bg-light-secondary/60 flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_bottle</span>
+            </span>
+            <div class="flex flex-col items-start">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">+500 ml</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Water Bottle</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Custom Amount Form -->
+      <section aria-label="Custom water amount" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Custom Amount</h2>
+        <form id="custom-log-form" class="flex items-center gap-gutter-sm" novalidate>
+          <input id="custom-ml-input" type="number" min="25" max="2000" placeholder="e.g. 400 ml" class="flex-1 px-4 py-3 rounded-full bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-secondary">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-xl py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-ocean-teal-dark active:scale-95 transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">Add</span>
+          </button>
+        </form>
+        <p id="custom-err" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-ocean-teal-dark"></p>
+      </section>
+
+      <!-- Today's Entries (Edit & Delete) -->
+      <section aria-label="Today&#39;s logged entries" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Today&#39;s Entries</h2>
+          <span id="entries-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4 entries</span>
+        </div>
+
+        <ul id="entries-list" class="flex flex-col gap-gutter-sm"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const GOAL = 2000;
+      let entries = [
+        { id: 1, label: 'Morning Glass', ml: 250, time: '08:15 AM' },
+        { id: 2, label: 'Lecture Hall Bottle', ml: 500, time: '10:30 AM' },
+        { id: 3, label: 'Library Refill', ml: 450, time: '01:20 PM' },
+        { id: 4, label: 'Afternoon Sip', ml: 250, time: '03:45 PM' }
+      ];
+
+      const totalEl = document.getElementById('log-total-ml');
+      const remEl = document.getElementById('log-remaining');
+      const listEl = document.getElementById('entries-list');
+      const countEl = document.getElementById('entries-count');
+      const customForm = document.getElementById('custom-log-form');
+      const customInput = document.getElementById('custom-ml-input');
+      const customErr = document.getElementById('custom-err');
+
+      function render() {
+        const total = entries.reduce((sum, e) => sum + e.ml, 0);
+        const rem = Math.max(0, GOAL - total);
+        totalEl.textContent = total.toLocaleString('en-US') + ' ml';
+        remEl.textContent = rem === 0 ? 'Daily goal reached!' : rem.toLocaleString('en-US') + ' ml remaining';
+        countEl.textContent = entries.length + (entries.length === 1 ? ' entry' : ' entries');
+
+        listEl.innerHTML = '';
+        entries.forEach(function (entry) {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant';
+          li.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+              '<span class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-primary">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>' +
+              '</span>' +
+              '<div class="flex flex-col">' +
+                '<span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">' + entry.ml + ' ml</span>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">' + entry.label + ' · ' + entry.time + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<button type="button" data-edit-id="' + entry.id + '" aria-label="Edit entry" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">' +
+                '<span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>' +
+              '</button>' +
+              '<button type="button" data-del-id="' + entry.id + '" aria-label="Delete entry" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-tertiary">' +
+                '<span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>' +
+              '</button>' +
+            '</div>';
+          listEl.appendChild(li);
+        });
+
+        listEl.querySelectorAll('[data-del-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = parseInt(btn.getAttribute('data-del-id'), 10);
+            entries = entries.filter(function (item) { return item.id !== id; });
+            render();
+          });
+        });
+
+        listEl.querySelectorAll('[data-edit-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = parseInt(btn.getAttribute('data-edit-id'), 10);
+            entries = entries.map(function (item) {
+              if (item.id === id) {
+                return Object.assign({}, item, { ml: item.ml + 50 });
+              }
+              return item;
+            });
+            render();
+          });
+        });
+      }
+
+      document.querySelectorAll('.preset-add-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const ml = parseInt(btn.getAttribute('data-amount'), 10);
+          const label = btn.getAttribute('data-label');
+          entries.unshift({ id: Date.now(), label: label, ml: ml, time: 'Just now' });
+          render();
+        });
+      });
+
+      customForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = parseInt(customInput.value, 10);
+        if (isNaN(val) || val < 25 || val > 2000) {
+          customErr.textContent = 'Enter an amount between 25 ml and 2,000 ml.';
+          customErr.removeAttribute('hidden');
+          return;
+        }
+        customErr.setAttribute('hidden', '');
+        entries.unshift({ id: Date.now(), label: 'Custom Pour', ml: val, time: 'Just now' });
+        customInput.value = '';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

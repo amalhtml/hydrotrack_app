@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Hydration Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 bg-light-surface-container-low/40">
+      <a href="../history/History.html" aria-label="Back to History" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-seafoam-mist border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reports</h1>
+      <span class="w-10"></span>
+    </header>
+
+    <div class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Weekly / Monthly Toggle -->
+      <div role="tablist" aria-label="Report period" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+        <button id="btn-weekly" role="tab" aria-selected="true" type="button" class="py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Weekly</span>
+        </button>
+        <button id="btn-monthly" role="tab" aria-selected="false" type="button" class="py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-lg">
+          <span data-design-text-token="label-lg">Monthly</span>
+        </button>
+      </div>
+
+      <!-- Bar Chart Card -->
+      <section aria-label="Hydration intake chart" class="rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="chart-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">This Week (ml)</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Goal: 2,000 ml</span>
+        </div>
+
+        <div id="chart-bars" class="h-44 flex items-end justify-between gap-gutter-sm pt-gutter-md"></div>
+      </section>
+
+      <!-- Summary Metrics Grid -->
+      <section aria-label="Hydration summaries" class="grid grid-cols-2 gap-gutter-md">
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Daily Average</span>
+          <span id="stat-avg" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,890 ml</span>
+        </div>
+
+        <div class="rounded-xl bg-light-tertiary border border-pearl-cream-warm p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary">Goal Hit Rate</span>
+          <span id="stat-rate" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-tertiary tabular-nums">86%</span>
+        </div>
+
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Best Day</span>
+          <span id="stat-best" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">2,250 ml</span>
+        </div>
+
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Logged</span>
+          <span id="stat-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">13.2 L</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const weeklyData = [
+        { label: 'Mon', ml: 2100 },
+        { label: 'Tue', ml: 2000 },
+        { label: 'Wed', ml: 1650 },
+        { label: 'Thu', ml: 2050 },
+        { label: 'Fri', ml: 2250 },
+        { label: 'Sat', ml: 1750 },
+        { label: 'Sun', ml: 1450 }
+      ];
+      const monthlyData = [
+        { label: 'Wk 1', ml: 1850 },
+        { label: 'Wk 2', ml: 2020 },
+        { label: 'Wk 3', ml: 1940 },
+        { label: 'Wk 4', ml: 2110 }
+      ];
+
+      const btnWeekly = document.getElementById('btn-weekly');
+      const btnMonthly = document.getElementById('btn-monthly');
+      const chartTitle = document.getElementById('chart-title');
+      const chartBars = document.getElementById('chart-bars');
+
+      function renderChart(data, isMonthly) {
+        chartTitle.textContent = isMonthly ? 'Monthly Weekly Avg (ml)' : 'This Week (ml)';
+        document.getElementById('stat-avg').textContent = isMonthly ? '1,980 ml' : '1,890 ml';
+        document.getElementById('stat-rate').textContent = isMonthly ? '82%' : '86%';
+        document.getElementById('stat-best').textContent = isMonthly ? '2,350 ml' : '2,250 ml';
+        document.getElementById('stat-total').textContent = isMonthly ? '59.4 L' : '13.2 L';
+
+        chartBars.innerHTML = '';
+        data.forEach(function (item) {
+          const pct = Math.min(100, Math.round((item.ml / 2400) * 100));
+          const hitGoal = item.ml >= 2000;
+          const col = document.createElement('div');
+          col.className = 'flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs';
+          col.innerHTML =
+            '<div class="w-full max-w-8 rounded-t-md ' + (hitGoal ? 'bg-light-primary' : 'bg-light-secondary') + '" style="height: ' + pct + '%;"></div>' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">' + item.label + '</span>';
+          chartBars.appendChild(col);
+        });
+      }
+
+      btnWeekly.addEventListener('click', function () {
+        btnWeekly.className = 'py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg';
+        btnMonthly.className = 'py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-lg';
+        renderChart(weeklyData, false);
+      });
+
+      btnMonthly.addEventListener('click', function () {
+        btnMonthly.className = 'py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg';
+        btnWeekly.className = 'py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-lg';
+        renderChart(monthlyData, true);
+      });
+
+      renderChart(weeklyData, false);
+    })();
+  </script>
+
+
+</body></html>

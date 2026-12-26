@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "798102246883",
+    "project_id": "aquapulse-watertracker",
+    "storage_bucket": "aquapulse-watertracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:798102246883:android:f4c8bfb560dfec8f77fcd6",
+        "android_client_info": {
+          "package_name": "com.example.hydrotrack_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTPOGsCYnjCdIUbrNwn-aG8ezhwB9v2hM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

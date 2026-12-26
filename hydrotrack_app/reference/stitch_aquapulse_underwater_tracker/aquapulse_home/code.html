@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Underwater Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatBobHappy {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(16px) scale(0.85); opacity: 0; }
+      20% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-140px) scale(1.08); opacity: 0; }
+    }
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.55; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .pet-bob-calm { animation: floatBob 3.4s ease-in-out infinite; }
+    .pet-bob-sleepy { animation: floatBob 4.8s ease-in-out infinite; }
+    .pet-bob-happy { animation: floatBobHappy 2.2s ease-in-out infinite; }
+
+    .bubble-anim-1 { animation: bubbleRise 5.2s ease-in infinite; }
+    .bubble-anim-2 { animation: bubbleRise 6.4s ease-in infinite 1.4s; }
+    .bubble-anim-3 { animation: bubbleRise 4.6s ease-in infinite 2.6s; }
+    .bubble-anim-4 { animation: bubbleRise 5.8s ease-in infinite 0.8s; }
+    .sparkle-anim { animation: sparklePulse 2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pet-bob-calm, .pet-bob-sleepy, .pet-bob-happy,
+      .bubble-anim-1, .bubble-anim-2, .bubble-anim-3, .bubble-anim-4,
+      .sparkle-anim {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ocean-teal-deep text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Screen 2D Illustrated Underwater Background -->
+    <img src="images/image_1.png" alt="Dreamy 2D cartoon underwater ocean scene with seafoam water, sandy seabed, corals, and sunlight rays" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none">
+
+    <!-- Dynamic Hydration Atmosphere Layer (dims when sleepy, brightens when goal reached) -->
+    <div id="atmosphere-layer" class="absolute inset-0 pointer-events-none transition-colors duration-surface-enter bg-ocean-teal-deep/10" aria-hidden="true"></div>
+
+    <!-- Animated Rising Bubbles Layer -->
+    <div id="bubbles-layer" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 390 884" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="bubble-anim-1" style="transform-box: fill-box; transform-origin: center;">
+          <circle cx="72" cy="540" r="9" fill="#F2FFFD" fill-opacity="0.35" stroke="#CBF9FF" stroke-width="1.5"></circle>
+          <circle cx="69" cy="537" r="2.2" fill="#FFF0C2" fill-opacity="0.8"></circle>
+        </g>
+        <g class="bubble-anim-2" style="transform-box: fill-box; transform-origin: center;">
+          <circle cx="316" cy="500" r="12" fill="#F2FFFD" fill-opacity="0.3" stroke="#CBF9FF" stroke-width="1.5"></circle>
+          <circle cx="312" cy="496" r="3" fill="#FFF0C2" fill-opacity="0.85"></circle>
+        </g>
+        <g id="extra-bubbles" class="transition-opacity duration-surface-enter">
+          <g class="bubble-anim-3" style="transform-box: fill-box; transform-origin: center;">
+            <circle cx="118" cy="460" r="6" fill="#A5E9E5" fill-opacity="0.45" stroke="#F2FFFD" stroke-width="1.2"></circle>
+          </g>
+          <g class="bubble-anim-4" style="transform-box: fill-box; transform-origin: center;">
+            <circle cx="274" cy="430" r="8" fill="#FFF0C2" fill-opacity="0.4" stroke="#F2FFFD" stroke-width="1.2"></circle>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- TOP HUD: Streaks, Achievements & Subtle Floating Hydration Readout -->
+    <header class="relative z-10 px-page-margin pt-gutter-xl flex flex-col gap-gutter-md">
+
+      <!-- Streak & Achievement Pills Row -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" id="streak-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm shadow-sm font-label text-label-sm hover:bg-pearl-cream-warm active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-sm">7 day streak</span>
+        </button>
+
+        <button data-component-id="chip-with-icon-achievement" data-component-type="chip" data-component-variant="with-icon" type="button" id="achievement-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-seafoam-mist/85 backdrop-blur-sm text-light-on-surface border border-light-outline-variant shadow-sm font-label text-label-sm hover:bg-seafoam-pale active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+          <span data-design-text-token="label-sm">Pearl Diver</span>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm tabular-nums">
+            <span id="badge-count" data-design-text-token="label-sm">4</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Subtle Floating Daily Water Intake Readout -->
+      <section aria-label="Daily hydration progress" class="mx-auto w-full rounded-xl bg-seafoam-mist/80 backdrop-blur-md border border-light-outline-variant px-gutter-lg py-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <div class="flex items-baseline gap-gutter-xs">
+            <!-- COMPONENT: typography-display -->
+            <h1 id="intake-display" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">1,450 ml</h1>
+            <span id="goal-display" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">/ 2,000 ml</span>
+          </div>
+
+          <span id="goal-percent-pill" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm tabular-nums">
+            <span id="percent-text" data-design-text-token="label-sm">73%</span>
+          </span>
+        </div>
+
+        <!-- Subtle Progress Bar -->
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="progress-bar-fill" class="h-full rounded-full bg-light-primary transition-all duration-surface-enter" style="width: 73%;"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <!-- COMPONENT: typography-body -->
+          <p id="remaining-text" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">550 ml left today</p>
+
+          <!-- Interactive State Preview Toggle (lets user test Sleepy / Cozy / Goal Met) -->
+          <button id="cycle-state-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary active:scale-95 transition-transform duration-state-change" title="Preview hydration mood states">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">autorenew</span>
+            <span id="state-mode-label" data-design-text-token="label-sm">Refreshed</span>
+          </button>
+        </div>
+      </section>
+    </header>
+
+    <!-- CENTER STAGE: Adorable 2D Cartoon Aquatic Pet (Axolotl "Pip") -->
+    <section aria-label="Your aquatic companion Pip" class="relative z-10 flex-1 flex flex-col items-center justify-center px-page-margin py-gutter-lg">
+      <div id="pet-wrapper" class="pet-bob-calm relative flex flex-col items-center">
+
+        <!-- Goal-Achieved Sparkles (shown when >= 100%) -->
+        <svg id="pet-sparkles" class="hidden absolute -top-6 -inset-x-6 w-72 h-72 pointer-events-none" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="sparkle-anim" style="transform-box: fill-box; transform-origin: center;" d="M44 58L48 46L52 58L64 62L52 66L48 78L44 66L32 62L44 58Z" fill="#FFF0C2"></path>
+          <path class="sparkle-anim" style="transform-box: fill-box; transform-origin: center; animation-delay: 0.6s;" d="M230 48L233 38L236 48L246 51L236 54L233 64L230 54L220 51L230 48Z" fill="#FFF0C2"></path>
+          <circle class="sparkle-anim" style="transform-box: fill-box; transform-origin: center; animation-delay: 1s;" cx="242" cy="142" r="4" fill="#CBF9FF"></circle>
+          <circle class="sparkle-anim" style="transform-box: fill-box; transform-origin: center; animation-delay: 0.3s;" cx="36" cy="148" r="3.5" fill="#FFF0C2"></circle>
+        </svg>
+
+        <!-- Sleepy Zzz Bubble (shown when < 40%) -->
+        <div id="sleepy-zzz" class="hidden absolute -top-4 right-4 px-gutter-md py-gutter-xs rounded-full bg-seafoam-mist/85 border border-light-outline-variant text-light-on-surface font-headline text-label-sm shadow-sm">
+          <span data-design-text-token="label-sm">zZz...</span>
+        </div>
+
+        <!-- Stage Badge Pill -->
+        <div class="mb-gutter-xs px-gutter-md py-0.5 rounded-full bg-light-tertiary/90 border border-pearl-cream-warm shadow-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <span id="stage-badge-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary">Stage 1 · Coral Hatchling</span>
+        </div>
+
+        <!-- Genuine 2D Cartoon Axolotl Illustration (SVG, flat storybook cel-shading, strict 3-color palette) -->
+        <svg id="pet-svg" class="w-60 h-56 drop-shadow-md cursor-pointer select-none transition-transform duration-500 ease-out" style="transform: scale(0.92);" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pip the cute cartoon seafoam axolotl">
+          <!-- Tail (behind body) -->
+          <path id="pet-tail" d="M174 146C205 142 222 124 218 106C215 92 198 95 186 112C178 124 172 134 166 140" fill="#A5E9E5" stroke="#00363B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path id="pet-tail-ridge" d="M188 124C202 117 211 112 213 105" stroke="#167F89" stroke-width="3" stroke-linecap="round"></path>
+
+          <!-- Left External Gills (3 rounded cartoon fronds) -->
+          <g id="gills-left" style="transform-box: fill-box; transform-origin: right center;">
+            <path class="pet-gill" d="M58 84C36 74 24 80 28 91C32 100 47 97 57 94" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+            <path class="pet-gill" d="M54 98C29 94 20 104 26 113C32 121 46 114 55 109" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+            <path class="pet-gill" d="M58 112C36 116 31 127 40 132C47 136 56 127 62 120" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+          </g>
+
+          <!-- Right External Gills (3 rounded cartoon fronds) -->
+          <g id="gills-right" style="transform-box: fill-box; transform-origin: left center;">
+            <path class="pet-gill" d="M182 84C204 74 216 80 212 91C208 100 193 97 183 94" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+            <path class="pet-gill" d="M186 98C211 94 220 104 214 113C208 121 194 114 185 109" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+            <path class="pet-gill" d="M182 112C204 116 209 127 200 132C193 136 184 127 178 120" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+          </g>
+
+          <!-- ACCESSORY: SHELL PACK (behind/beside body) -->
+          <g id="accessory-shell-pack" hidden>
+            <ellipse cx="64" cy="146" rx="16" ry="20" transform="rotate(-12 64 146)" fill="#A5E9E5" stroke="#00363B" stroke-width="3.5"></ellipse>
+            <path d="M58 130C61 142 63 152 67 164" stroke="#167F89" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M51 144C60 144 68 146 77 148" stroke="#167F89" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M74 134C88 140 104 148 118 158" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+          </g>
+
+          <!-- Chubby Body -->
+          <ellipse id="pet-body" cx="120" cy="148" rx="54" ry="42" fill="#A5E9E5" stroke="#00363B" stroke-width="4"></ellipse>
+          <!-- Pearl Cream Belly -->
+          <ellipse id="pet-belly" cx="120" cy="154" rx="34" ry="26" fill="#FFF0C2"></ellipse>
+
+          <!-- Little Feet -->
+          <path id="pet-foot-l" d="M84 182C77 192 82 200 92 197C98 195 100 187 98 181" fill="#A5E9E5" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+          <path id="pet-foot-r" d="M156 182C163 192 158 200 148 197C142 195 140 187 142 181" fill="#A5E9E5" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+
+          <!-- Little Front Flippers / Arms -->
+          <path id="arm-left" d="M74 140C58 144 55 157 65 161C73 164 80 156 82 149" fill="#A5E9E5" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+          <path id="arm-right" d="M166 140C182 144 185 157 175 161C167 164 160 156 158 149" fill="#A5E9E5" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+
+          <!-- Big Rounded Cartoon Head -->
+          <ellipse id="pet-head" cx="120" cy="96" rx="64" ry="46" fill="#A5E9E5" stroke="#00363B" stroke-width="4"></ellipse>
+
+          <!-- Soft Seafoam Top Highlight (flat 2D cel highlight) -->
+          <path id="pet-highlight" d="M86 64C104 56 136 56 154 64" stroke="#F2FFFD" stroke-width="5" stroke-linecap="round"></path>
+
+          <!-- Evolved Forehead Pearl / Coral Crest (revealed at Stage 2+) -->
+          <g id="evo-crest" hidden>
+            <circle cx="120" cy="64" r="5" fill="#FFF0C2" stroke="#00363B" stroke-width="2.5"></circle>
+            <circle cx="104" cy="69" r="3" fill="#FFF0C2" stroke="#00363B" stroke-width="2"></circle>
+            <circle cx="136" cy="69" r="3" fill="#FFF0C2" stroke="#00363B" stroke-width="2"></circle>
+          </g>
+
+          <!-- Cute Pearl Cream Cheeks -->
+          <ellipse id="pet-cheek-l" cx="82" cy="108" rx="9" ry="5.5" fill="#FFF0C2"></ellipse>
+          <ellipse id="pet-cheek-r" cx="158" cy="108" rx="9" ry="5.5" fill="#FFF0C2"></ellipse>
+
+          <!-- FACE STATE 1: CALM / REFRESHED (40% - 99%) -->
+          <g id="face-calm">
+            <circle cx="92" cy="94" r="7.5" fill="#00363B"></circle>
+            <circle cx="89.5" cy="91.5" r="2.6" fill="#FFFFFF"></circle>
+            <circle cx="148" cy="94" r="7.5" fill="#00363B"></circle>
+            <circle cx="145.5" cy="91.5" r="2.6" fill="#FFFFFF"></circle>
+            <path d="M108 108C113 115 127 115 132 108" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+          </g>
+
+          <!-- FACE STATE 2: SLEEPY (< 40%) -->
+          <g id="face-sleepy" hidden>
+            <path d="M83 96C87 101 97 101 101 96" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+            <path d="M139 96C143 101 153 101 157 96" stroke="#00363B" stroke-width="3.5" stroke-linecap="round"></path>
+            <ellipse cx="120" cy="111" rx="4.5" ry="3.5" fill="#167F89" stroke="#00363B" stroke-width="2.5"></ellipse>
+          </g>
+
+          <!-- FACE STATE 3: HAPPY / GOAL ACHIEVED (100%+) -->
+          <g id="face-happy" hidden>
+            <path d="M83 97C87 88 97 88 101 97" stroke="#00363B" stroke-width="3.8" stroke-linecap="round"></path>
+            <path d="M139 97C143 88 153 88 157 97" stroke="#00363B" stroke-width="3.8" stroke-linecap="round"></path>
+            <path d="M104 106C110 119 130 119 136 106Z" fill="#167F89" stroke="#00363B" stroke-width="3.2" stroke-linejoin="round"></path>
+          </g>
+
+          <!-- ACCESSORY: BUBBLE CAP (top of head) -->
+          <g id="accessory-bubble-cap" hidden>
+            <path d="M94 54C96 34 144 34 146 54C130 58 110 58 94 54Z" fill="#167F89" stroke="#00363B" stroke-width="3.5" stroke-linejoin="round"></path>
+            <path d="M91 54C108 59 132 59 149 54" stroke="#FFF0C2" stroke-width="4" stroke-linecap="round"></path>
+            <circle cx="120" cy="34" r="6" fill="#FFF0C2" stroke="#00363B" stroke-width="3"></circle>
+          </g>
+
+          <!-- ACCESSORY: PEARL CROWN (top of head) -->
+          <g id="accessory-pearl-crown" hidden>
+            <path d="M94 54L100 32L112 44L120 26L128 44L140 32L146 54C130 57 110 57 94 54Z" fill="#FFF0C2" stroke="#00363B" stroke-width="3.5" stroke-linejoin="round"></path>
+            <circle cx="120" cy="26" r="3.5" fill="#A5E9E5" stroke="#00363B" stroke-width="2.2"></circle>
+            <circle cx="100" cy="32" r="2.8" fill="#A5E9E5" stroke="#00363B" stroke-width="2"></circle>
+            <circle cx="140" cy="32" r="2.8" fill="#A5E9E5" stroke="#00363B" stroke-width="2"></circle>
+          </g>
+        </svg>
+
+        <!-- Pet Mood Speech Pill -->
+        <div class="mt-gutter-sm px-gutter-lg py-gutter-xs rounded-full bg-seafoam-mist/85 backdrop-blur-sm border border-light-outline-variant shadow-sm">
+          <p id="pet-status-caption" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">
+            Pip is swimming happily!
+          </p>
+        </div>
+
+        <!-- Next Stage Progression Button (shown when goal reached) -->
+        <button id="next-stage-btn" hidden type="button" class="mt-gutter-xs inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary border-2 border-pearl-cream shadow-md font-label text-label-sm hover:bg-ocean-teal-dark active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          <span id="next-stage-btn-text" data-design-text-token="label-sm">Enter Stage 2</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BOTTOM CONTROLS: Prominent Circular (+) Button & Minimal Translucent Bottom Navigation -->
+    <footer class="relative z-20 px-page-margin pb-gutter-xl flex flex-col items-center gap-gutter-md">
+
+      <!-- Quick Water Logging Popover (toggled by + button) -->
+      <div id="quick-log-tray" hidden class="w-full rounded-xl bg-seafoam-mist/95 backdrop-blur-md border border-light-outline-variant p-gutter-md shadow-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Add water</span>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../water-logging/WaterLogging.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">Full Log</a>
+            <button id="close-tray-btn" type="button" aria-label="Close water log options" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-log-amount="150" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="log-preset-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="label-sm">+150 ml</span>
+          </button>
+          <button data-log-amount="250" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="log-preset-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">local_drink</span>
+            <span data-design-text-token="label-sm">+250 ml</span>
+          </button>
+          <button data-log-amount="500" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="log-preset-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">water_bottle</span>
+            <span data-design-text-token="label-sm">+500 ml</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prominent Circular Water Logging (+) Button -->
+      <!-- COMPONENT: button-icon -->
+      <button id="add-water-fab" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Log water intake" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-primary text-light-on-primary border-4 border-pearl-cream shadow-lg hover:bg-ocean-teal-dark active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-teal-deep">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </button>
+
+      <!-- Minimal Translucent Bottom Navigation -->
+      <nav aria-label="Primary navigation" class="w-full max-w-xs rounded-full bg-seafoam-mist/70 backdrop-blur-md border border-light-outline-variant px-gutter-xl py-gutter-sm shadow-sm flex items-center justify-between">
+        <a href="../home/AquaPulseHome.html" data-component-id="button-icon-nav" data-component-type="button" data-component-variant="icon" aria-label="Sanctuary Home" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </a>
+
+        <a href="../history/History.html" data-component-id="button-icon-nav" data-component-type="button" data-component-variant="icon" aria-label="Hydration History" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60 transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+        </a>
+
+        <a href="../achievements/Achievements.html" data-component-id="button-icon-nav" data-component-type="button" data-component-variant="icon" aria-label="Achievements" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60 transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="New achievement" class="absolute top-1.5 right-1.5 inline-block w-2.5 h-2.5 rounded-full bg-light-tertiary border border-ocean-teal-deep"></span>
+        </a>
+
+        <a href="../profile/ProfileSettings.html" data-component-id="button-icon-nav" data-component-type="button" data-component-variant="icon" aria-label="Profile &amp; Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60 transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+        </a>
+      </nav>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const STAGES = [
+        {
+          stage: 1,
+          name: 'Coral Hatchling',
+          goal: 2000,
+          scale: 0.92,
+          body: '#A5E9E5',
+          belly: '#FFF0C2',
+          gills: '#167F89',
+          highlight: '#F2FFFD',
+          crest: false
+        },
+        {
+          stage: 2,
+          name: 'Reef Sprout',
+          goal: 2200,
+          scale: 1.0,
+          body: '#5FB8C3',
+          belly: '#FFF0C2',
+          gills: '#004F56',
+          highlight: '#CBF9FF',
+          crest: true
+        },
+        {
+          stage: 3,
+          name: 'Lagoon Guardian',
+          goal: 2400,
+          scale: 1.08,
+          body: '#FFF0C2',
+          belly: '#A5E9E5',
+          gills: '#167F89',
+          highlight: '#F2FFFD',
+          crest: true
+        },
+        {
+          stage: 4,
+          name: 'Ocean Sovereign',
+          goal: 2500,
+          scale: 1.15,
+          body: '#1E838D',
+          belly: '#FFF0C2',
+          gills: '#A5E9E5',
+          highlight: '#CBF9FF',
+          crest: true
+        }
+      ];
+
+      let stageIndex = 0;
+      let currentMl = 1450;
+      let evolvedForCurrentGoal = false;
+
+      const intakeDisplay = document.getElementById('intake-display');
+      const goalDisplay = document.getElementById('goal-display');
+      const percentText = document.getElementById('percent-text');
+      const progressBarFill = document.getElementById('progress-bar-fill');
+      const remainingText = document.getElementById('remaining-text');
+      const stateModeLabel = document.getElementById('state-mode-label');
+      const stageBadgeText = document.getElementById('stage-badge-text');
+      const nextStageBtn = document.getElementById('next-stage-btn');
+      const nextStageBtnText = document.getElementById('next-stage-btn-text');
+
+      const atmosphereLayer = document.getElementById('atmosphere-layer');
+      const extraBubbles = document.getElementById('extra-bubbles');
+      const petWrapper = document.getElementById('pet-wrapper');
+      const petSvg = document.getElementById('pet-svg');
+      const petSparkles = document.getElementById('pet-sparkles');
+      const sleepyZzz = document.getElementById('sleepy-zzz');
+      const petCaption = document.getElementById('pet-status-caption');
+      const evoCrest = document.getElementById('evo-crest');
+
+      const faceCalm = document.getElementById('face-calm');
+      const faceSleepy = document.getElementById('face-sleepy');
+      const faceHappy = document.getElementById('face-happy');
+
+      const addWaterFab = document.getElementById('add-water-fab');
+      const quickLogTray = document.getElementById('quick-log-tray');
+      const closeTrayBtn = document.getElementById('close-tray-btn');
+      const cycleStateBtn = document.getElementById('cycle-state-btn');
+      const presetBtns = document.querySelectorAll('.log-preset-btn');
+
+      function formatMl(val) {
+        return val.toLocaleString('en-US') + ' ml';
+      }
+
+      function applyPetEvolution(stageCfg) {
+        if (stageBadgeText) {
+          stageBadgeText.textContent = 'Stage ' + stageCfg.stage + ' · ' + stageCfg.name;
+        }
+        if (petSvg) {
+          petSvg.style.transform = 'scale(' + stageCfg.scale + ')';
+        }
+        ['pet-tail', 'pet-body', 'pet-foot-l', 'pet-foot-r', 'arm-left', 'arm-right', 'pet-head'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('fill', stageCfg.body);
+        });
+        ['pet-belly', 'pet-cheek-l', 'pet-cheek-r'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('fill', stageCfg.belly);
+        });
+        document.querySelectorAll('.pet-gill').forEach(function (el) {
+          el.setAttribute('fill', stageCfg.gills);
+        });
+        const tailRidge = document.getElementById('pet-tail-ridge');
+        if (tailRidge) tailRidge.setAttribute('stroke', stageCfg.gills);
+        const highlight = document.getElementById('pet-highlight');
+        if (highlight) highlight.setAttribute('stroke', stageCfg.highlight);
+
+        if (evoCrest) {
+          if (stageCfg.crest) {
+            evoCrest.removeAttribute('hidden');
+          } else {
+            evoCrest.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      function renderHydrationState() {
+        const currentStage = STAGES[stageIndex];
+        const goalMl = currentStage.goal;
+        const pct = Math.min(100, Math.round((currentMl / goalMl) * 100));
+        const remaining = Math.max(0, goalMl - currentMl);
+
+        if (pct >= 100 && !evolvedForCurrentGoal) {
+          evolvedForCurrentGoal = true;
+          if (stageIndex < STAGES.length - 1) {
+            stageIndex += 1;
+          }
+        }
+
+        const displayStage = STAGES[stageIndex];
+        applyPetEvolution(displayStage);
+
+        intakeDisplay.textContent = formatMl(currentMl);
+        if (goalDisplay) goalDisplay.textContent = '/ ' + formatMl(goalMl);
+        percentText.textContent = pct + '%';
+        progressBarFill.style.width = pct + '%';
+        remainingText.textContent = remaining === 0 ? 'Stage goal achieved!' : formatMl(remaining) + ' left in stage';
+
+        // Reset faces & animations
+        faceCalm.setAttribute('hidden', '');
+        faceSleepy.setAttribute('hidden', '');
+        faceHappy.setAttribute('hidden', '');
+        petSparkles.classList.add('hidden');
+        sleepyZzz.classList.add('hidden');
+        petWrapper.classList.remove('pet-bob-sleepy', 'pet-bob-calm', 'pet-bob-happy');
+        if (nextStageBtn) nextStageBtn.setAttribute('hidden', '');
+
+        if (pct < 40) {
+          faceSleepy.removeAttribute('hidden');
+          sleepyZzz.classList.remove('hidden');
+          petWrapper.classList.add('pet-bob-sleepy');
+          atmosphereLayer.className = 'absolute inset-0 pointer-events-none transition-colors duration-surface-enter bg-ocean-teal-deep/35';
+          extraBubbles.style.opacity = '0.2';
+          stateModeLabel.textContent = 'Sleepy';
+          petCaption.textContent = 'Pip is a little sleepy — time for a sip?';
+        } else if (pct < 100) {
+          faceCalm.removeAttribute('hidden');
+          petWrapper.classList.add('pet-bob-calm');
+          atmosphereLayer.className = 'absolute inset-0 pointer-events-none transition-colors duration-surface-enter bg-ocean-teal-deep/10';
+          extraBubbles.style.opacity = '0.7';
+          stateModeLabel.textContent = 'Refreshed';
+          petCaption.textContent = 'Pip is swimming happily!';
+        } else {
+          faceHappy.removeAttribute('hidden');
+          petSparkles.classList.remove('hidden');
+          petWrapper.classList.add('pet-bob-happy');
+          atmosphereLayer.className = 'absolute inset-0 pointer-events-none transition-colors duration-surface-enter bg-pearl-cream/15';
+          extraBubbles.style.opacity = '1';
+          stateModeLabel.textContent = 'Evolved!';
+          petCaption.textContent = 'Pip evolved to ' + displayStage.name + '!';
+          if (nextStageBtn && nextStageBtnText) {
+            nextStageBtnText.textContent = stageIndex < STAGES.length - 1
+              ? 'Continue in Stage ' + displayStage.stage
+              : 'Continue as Ocean Sovereign';
+            nextStageBtn.removeAttribute('hidden');
+          }
+        }
+      }
+
+      if (nextStageBtn) {
+        nextStageBtn.addEventListener('click', function () {
+          currentMl = 0;
+          evolvedForCurrentGoal = false;
+          renderHydrationState();
+        });
+      }
+
+      addWaterFab.addEventListener('click', function () {
+        const isHidden = quickLogTray.hasAttribute('hidden');
+        if (isHidden) {
+          quickLogTray.removeAttribute('hidden');
+        } else {
+          quickLogTray.setAttribute('hidden', '');
+        }
+      });
+
+      closeTrayBtn.addEventListener('click', function () {
+        quickLogTray.setAttribute('hidden', '');
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const amount = parseInt(btn.getAttribute('data-log-amount') || '250', 10);
+          const goalMl = STAGES[stageIndex].goal;
+          currentMl = Math.min(goalMl + 500, currentMl + amount);
+          renderHydrationState();
+          quickLogTray.setAttribute('hidden', '');
+        });
+      });
+
+      cycleStateBtn.addEventListener('click', function () {
+        const goalMl = STAGES[stageIndex].goal;
+        if (currentMl < goalMl * 0.4) {
+          currentMl = Math.round(goalMl * 0.72);
+        } else if (currentMl < goalMl) {
+          currentMl = goalMl;
+        } else {
+          currentMl = Math.round(goalMl * 0.22);
+          evolvedForCurrentGoal = false;
+        }
+        renderHydrationState();
+      });
+
+      function renderAccessory() {
+        let activeAccessory = 'bubble-cap';
+        try {
+          activeAccessory = localStorage.getItem('aquapulse_equipped_accessory') || 'bubble-cap';
+        } catch (e) {}
+
+        const accessories = {
+          'bubble-cap': document.getElementById('accessory-bubble-cap'),
+          'pearl-crown': document.getElementById('accessory-pearl-crown'),
+          'shell-pack': document.getElementById('accessory-shell-pack')
+        };
+
+        Object.keys(accessories).forEach(function (key) {
+          const el = accessories[key];
+          if (!el) return;
+          if (key === activeAccessory) {
+            el.removeAttribute('hidden');
+          } else {
+            el.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      window.addEventListener('pageshow', renderAccessory);
+      window.addEventListener('storage', renderAccessory);
+
+      renderAccessory();
+      renderHydrationState();
+    })();
+  </script>
+
+
+</body></html>

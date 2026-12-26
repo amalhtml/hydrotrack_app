@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"aquapulse-watertracker","appId":"1:798102246883:android:f4c8bfb560dfec8f77fcd6","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"aquapulse-watertracker","configurations":{"web":"1:798102246883:web:fb019a9a02681a0277fcd6"}}}}},"firestore":{"rules":"firestore.rules"}}

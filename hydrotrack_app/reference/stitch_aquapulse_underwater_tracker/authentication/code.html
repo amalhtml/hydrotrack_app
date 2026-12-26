@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Sign In &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Ocean Wave Header Illustration -->
+    <header class="relative bg-light-secondary/45 pt-gutter-xl pb-gutter-xl px-page-margin flex flex-col items-center text-center gap-gutter-sm">
+      <!-- 2D Cartoon Axolotl Mascot Badge -->
+      <div class="w-20 h-20 rounded-full bg-seafoam-mist border-2 border-light-outline-variant flex items-center justify-center shadow-sm">
+        <svg class="w-16 h-14" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pip the cartoon axolotl">
+          <path d="M26 38C15 33 10 36 12 42C14 47 21 45 26 43" fill="#167F89" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M24 47C12 45 8 51 11 56C14 60 21 56 25 53" fill="#167F89" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M94 38C105 33 110 36 108 42C106 47 99 45 94 43" fill="#167F89" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M96 47C108 45 112 51 109 56C106 60 99 56 95 53" fill="#167F89" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+          <ellipse cx="60" cy="52" rx="34" ry="26" fill="#A5E9E5" stroke="#00363B" stroke-width="3"></ellipse>
+          <ellipse cx="41" cy="58" rx="5" ry="3" fill="#FFF0C2"></ellipse>
+          <ellipse cx="79" cy="58" rx="5" ry="3" fill="#FFF0C2"></ellipse>
+          <circle cx="46" cy="50" r="4" fill="#00363B"></circle>
+          <circle cx="44.8" cy="48.8" r="1.4" fill="#FFFFFF"></circle>
+          <circle cx="74" cy="50" r="4" fill="#00363B"></circle>
+          <circle cx="72.8" cy="48.8" r="1.4" fill="#FFFFFF"></circle>
+          <path d="M53 58C56 62 64 62 67 58" stroke="#00363B" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">AquaPulse</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Your campus hydration companion
+        </p>
+      </div>
+
+      <!-- Subtle 2D Wave Divider -->
+      <svg class="absolute bottom-0 left-0 w-full h-5 pointer-events-none" viewBox="0 0 390 20" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 12C65 2 130 2 195 10C260 18 325 18 390 8V20H0V12Z" fill="#F2FFFD"></path>
+      </svg>
+    </header>
+
+    <!-- Auth Form Card -->
+    <section class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Mode Switcher Tabs (Sign In / Register) -->
+      <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+        <button id="tab-login" role="tab" aria-selected="true" type="button" class="py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </button>
+        <button id="tab-register" role="tab" aria-selected="false" type="button" class="py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Create Account</span>
+        </button>
+      </div>
+
+      <!-- Status / Feedback Banner -->
+      <div id="auth-feedback" hidden role="alert" class="px-gutter-lg py-gutter-md rounded-md bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-ocean-teal-deep" aria-hidden="true">info</span>
+        <p id="auth-feedback-text" data-design-text-token="body-md" class="font-body text-body-md"></p>
+      </div>
+
+      <!-- Form -->
+      <form id="auth-form" class="flex flex-col gap-gutter-md" novalidate>
+        <!-- Full Name (Register only) -->
+        <div id="field-name-wrap" hidden class="flex flex-col gap-gutter-xs">
+          <label for="input-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Student name</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">person</span>
+            <input id="input-name" type="text" placeholder="Maya Lin" class="w-full pl-11 pr-4 py-3 rounded-md bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary">
+          </div>
+          <p id="err-name" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-ocean-teal-dark"></p>
+        </div>
+
+        <!-- University Email -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="input-email" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">University email</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">school</span>
+            <input id="input-email" type="email" value="maya.lin@pacific.edu" placeholder="you@university.edu" required class="w-full pl-11 pr-4 py-3 rounded-md bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary">
+          </div>
+          <p id="err-email" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-ocean-teal-dark"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="input-password" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Password</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="input-password" type="password" value="ocean2026" placeholder="At least 6 characters" required class="w-full pl-11 pr-12 py-3 rounded-md bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-secondary">
+            <button id="toggle-pw-btn" type="button" aria-label="Toggle password visibility" class="absolute right-2.5 w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+              <span id="pw-eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <p id="err-password" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-ocean-teal-dark"></p>
+        </div>
+
+        <!-- Daily Goal (Register only) -->
+        <div id="field-goal-wrap" hidden class="flex flex-col gap-gutter-xs">
+          <label for="input-goal" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Daily hydration goal (ml)</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">water_drop</span>
+            <input id="input-goal" type="number" min="500" max="5000" step="100" value="2000" class="w-full pl-11 pr-4 py-3 rounded-md bg-seafoam-mist border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-secondary">
+          </div>
+        </div>
+
+        <!-- Primary Submit CTA -->
+        <!-- COMPONENT: button-primary -->
+        <button id="auth-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-md hover:bg-ocean-teal-dark active:scale-95 transition-transform duration-state-change">
+          <span id="submit-btn-label" data-design-text-token="label-lg">Dive Into Sanctuary</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Individual Account Security & Offline Sync Notice -->
+      <div class="rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Private student account &amp; offline sync</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Your hydration logs are encrypted per account and cached offline for lecture halls, resyncing automatically.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Quick Session Status (supports Logout flow) -->
+    <footer class="px-page-margin pb-gutter-xl flex items-center justify-between gap-gutter-sm">
+      <a href="../home/AquaPulseHome.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary">
+        <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm">Back to Home</span>
+      </a>
+
+      <button id="logout-demo-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm hover:bg-pearl-cream-warm">
+        <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-sm">Log out session</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      let mode = 'login';
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const fieldNameWrap = document.getElementById('field-name-wrap');
+      const fieldGoalWrap = document.getElementById('field-goal-wrap');
+      const submitBtnLabel = document.getElementById('submit-btn-label');
+      const authForm = document.getElementById('auth-form');
+      const authFeedback = document.getElementById('auth-feedback');
+      const authFeedbackText = document.getElementById('auth-feedback-text');
+      const togglePwBtn = document.getElementById('toggle-pw-btn');
+      const pwInput = document.getElementById('input-password');
+      const pwEyeIcon = document.getElementById('pw-eye-icon');
+      const logoutDemoBtn = document.getElementById('logout-demo-btn');
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const isReg = mode === 'register';
+        tabLogin.setAttribute('aria-selected', String(!isReg));
+        tabRegister.setAttribute('aria-selected', String(isReg));
+        tabLogin.className = isReg
+          ? 'py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change'
+          : 'py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
+        tabRegister.className = isReg
+          ? 'py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change'
+          : 'py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change';
+
+        if (isReg) {
+          fieldNameWrap.removeAttribute('hidden');
+          fieldGoalWrap.removeAttribute('hidden');
+          submitBtnLabel.textContent = 'Create Student Account';
+        } else {
+          fieldNameWrap.setAttribute('hidden', '');
+          fieldGoalWrap.setAttribute('hidden', '');
+          submitBtnLabel.textContent = 'Dive Into Sanctuary';
+        }
+        authFeedback.setAttribute('hidden', '');
+      }
+
+      tabLogin.addEventListener('click', function () { setMode('login'); });
+      tabRegister.addEventListener('click', function () { setMode('register'); });
+
+      togglePwBtn.addEventListener('click', function () {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        pwEyeIcon.textContent = isPw ? 'visibility_off' : 'visibility';
+      });
+
+      authForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('input-email').value.trim();
+        const pw = pwInput.value;
+        const name = document.getElementById('input-name').value.trim();
+        const errEmail = document.getElementById('err-email');
+        const errPw = document.getElementById('err-password');
+        const errName = document.getElementById('err-name');
+
+        errEmail.setAttribute('hidden', '');
+        errPw.setAttribute('hidden', '');
+        errName.setAttribute('hidden', '');
+
+        let valid = true;
+        if (mode === 'register' && name.length < 2) {
+          errName.textContent = 'Please enter your name.';
+          errName.removeAttribute('hidden');
+          valid = false;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+          errEmail.textContent = 'Enter a valid university email address.';
+          errEmail.removeAttribute('hidden');
+          valid = false;
+        }
+        if (pw.length < 6) {
+          errPw.textContent = 'Password must be at least 6 characters.';
+          errPw.removeAttribute('hidden');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        try {
+          localStorage.setItem('aquapulse_user', JSON.stringify({
+            name: name || 'Maya Lin',
+            email: email,
+            loggedIn: true
+          }));
+        } catch (err) {}
+
+        authFeedbackText.textContent = mode === 'register'
+          ? 'Account created! Tap Back to Home below to meet Pip.'
+          : 'Signed in! Tap Back to Home below to visit Pip.';
+        authFeedback.removeAttribute('hidden');
+      });
+
+      logoutDemoBtn.addEventListener('click', function () {
+        try {
+          localStorage.removeItem('aquapulse_user');
+        } catch (err) {}
+        document.getElementById('input-email').value = '';
+        pwInput.value = '';
+        authFeedbackText.textContent = 'Signed out safely. Offline records remain encrypted.';
+        authFeedback.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

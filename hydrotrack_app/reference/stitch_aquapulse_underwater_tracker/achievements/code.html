@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPulse — Achievements &amp; Pet Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-teal': '#167F89',
+        'ocean-teal-deep': '#00363B',
+        'ocean-teal-dark': '#004F56',
+        'ocean-teal-mid': '#1E838D',
+        'ocean-teal-light': '#5FB8C3',
+        'seafoam': '#A5E9E5',
+        'seafoam-tint': '#ABEFEB',
+        'seafoam-pale': '#CBF9FF',
+        'seafoam-mist': '#F2FFFD',
+        'pearl-cream': '#FFF0C2',
+        'pearl-cream-warm': '#F1E2B5',
+        'pearl-cream-deep': '#383011',
+        'light-primary': '#167F89',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A5E9E5',
+        'light-on-secondary': '#00363B',
+        'light-tertiary': '#FFF0C2',
+        'light-on-tertiary': '#383011',
+        'light-surface': '#F2FFFD',
+        'light-on-surface': '#00363B',
+        'light-on-surface-variant': '#004F56',
+        'light-surface-container-low': '#CBF9FF',
+        'light-surface-container': '#ABEFEB',
+        'light-surface-container-high': '#FFF0C2',
+        'light-outline': '#5FB8C3',
+        'light-outline-variant': '#8FD3CF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spinnaker"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'buoyancy-float': '3200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'buoyancy-float': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'buoyancy-float': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spinnaker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 bg-light-surface-container-low/40">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Achievements</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Streaks, challenges &amp; badges</p>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm tabular-nums whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+          <span id="hub-points" data-design-text-token="label-sm" class="whitespace-nowrap">420 pts</span>
+        </span>
+        <a href="../rewards/Rewards.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm hover:bg-pearl-cream-warm">
+          <span class="material-symbols-outlined text-body-md text-ocean-teal-deep" aria-hidden="true">redeem</span>
+          <span data-design-text-token="label-sm">Rewards</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Reward Claimed Toast -->
+      <div id="hub-toast" hidden role="status" class="p-gutter-md rounded-xl bg-light-primary text-light-on-primary shadow-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">celebration</span>
+          <p id="hub-toast-text" data-design-text-token="body-md" class="font-body text-body-md"></p>
+        </div>
+        <button id="hub-toast-close" type="button" aria-label="Dismiss notification" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-ocean-teal-dark">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- SECTION 1: MY STREAKS -->
+      <section aria-label="My Streaks" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">My Streaks</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Balanced 2,000 ml/day</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="rounded-xl bg-light-tertiary border border-pearl-cream-warm p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-ocean-teal-deep">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Current Streak</span>
+            </div>
+            <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-tertiary tabular-nums">7 days</span>
+          </div>
+
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-primary">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">military_tech</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Longest Streak</span>
+            </div>
+            <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">14 days</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CHALLENGES -->
+      <section aria-label="Challenges" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Challenges</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Healthy habits</span>
+        </div>
+
+        <!-- Filter Pills: All / Daily / Weekly / Limited -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Challenge timeframe">
+          <button data-filter="all" type="button" class="challenge-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">All</button>
+          <button data-filter="daily" type="button" class="challenge-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0">Daily</button>
+          <button data-filter="weekly" type="button" class="challenge-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0">Weekly</button>
+          <button data-filter="limited" type="button" class="challenge-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0">Limited-Time</button>
+        </div>
+
+        <!-- Challenge Cards List -->
+        <div id="challenges-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Daily: Water First (Ready to Claim) -->
+          <article data-category="daily" class="challenge-card rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Daily · Easy</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Ends in 6h</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Water First</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Drink a glass of water before morning coffee.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm tabular-nums shrink-0">+40 pts</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 100%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reward: +40 pts · Seafoam Bow</span>
+              <button data-pts="40" data-reward="Seafoam Bow accessory" type="button" class="claim-challenge-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-ocean-teal-dark active:scale-95 transition-transform">Claim Reward</button>
+            </div>
+          </article>
+
+          <!-- Daily: Daily Water Logging -->
+          <article data-category="daily" class="challenge-card rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Daily · Easy</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Ends tonight</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Daily Water Logging</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Log 4 steady sips spaced across your day.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm tabular-nums shrink-0">+30 pts</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 75%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">3 / 4 logs completed</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Joined</span>
+            </div>
+          </article>
+
+          <!-- Weekly: No Sugary Drinks -->
+          <article data-category="weekly" class="challenge-card rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Weekly · Medium</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2 days left</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">No Sugary Drinks</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Swap soda for water or herbal tea for 7 days.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm tabular-nums shrink-0">+120 pts</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 71%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">5 / 7 days · Reward: Shell Pack</span>
+              <button type="button" class="join-challenge-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary">Join</button>
+            </div>
+          </article>
+
+          <!-- Limited-Time: 7-Day Hydration Streak -->
+          <article data-category="limited" class="challenge-card rounded-xl bg-light-tertiary/45 border border-pearl-cream-warm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm">Limited · Balanced</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Ends Dec 31</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">7-Day Hydration Streak</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Reach your balanced daily goal 7 days in a row.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary border border-pearl-cream-warm font-label text-label-sm tabular-nums shrink-0">+180 pts</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-seafoam-mist overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 100%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reward: Pearl Crown + Badge</span>
+              <button data-pts="180" data-reward="Pearl Crown accessory" type="button" class="claim-challenge-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-ocean-teal-dark active:scale-95 transition-transform">Claim Reward</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Friendly Campus Leaderboard -->
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Friendly Reef Leaderboard</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">This week</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-lg bg-light-tertiary text-light-on-tertiary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">1. Maya Lin (You)</span>
+              <span id="lb-my-pts" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">420 pts</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-lg bg-seafoam-mist text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2. Leo Tran</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">395 pts</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-lg bg-seafoam-mist text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3. Priya Kapoor</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">360 pts</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BADGE COLLECTION & PET ACCESSORIES -->
+      <section aria-label="Badge Collection" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Badge Collection</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">4 / 6 unlocked</span>
+        </div>
+
+        <!-- Badges Grid -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-light-tertiary flex items-center justify-center text-ocean-teal-deep shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_sunny</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Early Tide</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Water First</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-light-tertiary flex items-center justify-center text-ocean-teal-deep shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Pearl Diver</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">7-day streak</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-seafoam-mist border border-light-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-light-tertiary flex items-center justify-center text-ocean-teal-deep shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Study Flow</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">10L milestone</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Finals Hero</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">14-day streak</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Virtual Pet Accessories -->
+        <div class="rounded-xl bg-seafoam-mist border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Pip&#39;s Accessories</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap to equip</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm text-center">
+            <button type="button" data-accessory="bubble-cap" class="equip-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg bg-light-tertiary border-2 border-light-primary">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M12 18C12 12 28 12 28 18L30 24H10L12 18Z" fill="#A5E9E5" stroke="#00363B" stroke-width="2"></path>
+                <circle cx="20" cy="12" r="2.5" fill="#FFF0C2" stroke="#00363B" stroke-width="1.5"></circle>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary">Bubble Cap</span>
+            </button>
+
+            <button type="button" data-accessory="pearl-crown" class="equip-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M10 24L14 14L20 20L26 14L30 24H10Z" fill="#FFF0C2" stroke="#00363B" stroke-width="2"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Pearl Crown</span>
+            </button>
+
+            <button type="button" data-accessory="shell-pack" class="equip-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <ellipse cx="20" cy="21" rx="10" ry="11" fill="#A5E9E5" stroke="#00363B" stroke-width="2"></ellipse>
+                <path d="M20 10V32" stroke="#167F89" stroke-width="1.8"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Shell Pack</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <footer class="px-page-margin pt-gutter-md flex justify-center">
+      <nav aria-label="Primary navigation" class="w-full max-w-xs rounded-full bg-seafoam-mist/85 border border-light-outline-variant px-gutter-xl py-gutter-sm shadow-sm flex items-center justify-between">
+        <a href="../home/AquaPulseHome.html" aria-label="Sanctuary Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+        </a>
+        <a href="../history/History.html" aria-label="Hydration History" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+        </a>
+        <a href="../achievements/Achievements.html" aria-label="Achievements" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+        </a>
+        <a href="../profile/ProfileSettings.html" aria-label="Profile &amp; Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface/75 hover:bg-seafoam-pale/60">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      let points = 420;
+      const hubPointsEl = document.getElementById('hub-points');
+      const lbMyPtsEl = document.getElementById('lb-my-pts');
+      const toastEl = document.getElementById('hub-toast');
+      const toastTextEl = document.getElementById('hub-toast-text');
+      const toastCloseBtn = document.getElementById('hub-toast-close');
+
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = message;
+        toastEl.hidden = false;
+      }
+
+      if (toastCloseBtn && toastEl) {
+        toastCloseBtn.addEventListener('click', function () {
+          toastEl.hidden = true;
+        });
+      }
+
+      // Challenge timeframe filter pills
+      const filterBtns = document.querySelectorAll('.challenge-filter-btn');
+      const challengeCards = document.querySelectorAll('.challenge-card');
+      const activeFilterClasses = ['bg-light-primary', 'text-light-on-primary'];
+      const inactiveFilterClasses = ['bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant'];
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            b.classList.remove.apply(b.classList, activeFilterClasses);
+            b.classList.add.apply(b.classList, inactiveFilterClasses);
+          });
+          btn.classList.remove.apply(btn.classList, inactiveFilterClasses);
+          btn.classList.add.apply(btn.classList, activeFilterClasses);
+
+          challengeCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            card.hidden = filter !== 'all' && cat !== filter;
+          });
+        });
+      });
+
+      // Claim reward buttons
+      document.querySelectorAll('.claim-challenge-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          const pts = parseInt(btn.getAttribute('data-pts') || '0', 10);
+          const reward = btn.getAttribute('data-reward') || 'Challenge reward';
+          points += pts;
+          if (hubPointsEl) hubPointsEl.textContent = points + ' pts';
+          if (lbMyPtsEl) lbMyPtsEl.textContent = points + ' pts';
+
+          btn.disabled = true;
+          btn.textContent = 'Claimed';
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-ocean-teal-dark');
+          btn.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant', 'cursor-default');
+
+          showToast('Claimed +' + pts + ' pts & ' + reward + '!');
+        });
+      });
+
+      // Join challenge toggle
+      document.querySelectorAll('.join-challenge-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isJoined = btn.getAttribute('data-joined') === 'true';
+          if (isJoined) {
+            btn.setAttribute('data-joined', 'false');
+            btn.textContent = 'Join';
+            btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+            btn.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          } else {
+            btn.setAttribute('data-joined', 'true');
+            btn.textContent = 'Joined';
+            btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+            btn.classList.add('bg-light-primary', 'text-light-on-primary');
+            showToast('Challenge joined! Keep up your steady hydration.');
+          }
+        });
+      });
+
+      // Pip's Accessories equip toggle (synced with Home screen via localStorage)
+      const ACCESSORY_KEY = 'aquapulse_equipped_accessory';
+      const equipBtns = document.querySelectorAll('.equip-btn');
+
+      function getSavedAccessory() {
+        try {
+          return localStorage.getItem(ACCESSORY_KEY) || 'bubble-cap';
+        } catch (e) {
+          return 'bubble-cap';
+        }
+      }
+
+      function saveAccessory(id) {
+        try {
+          localStorage.setItem(ACCESSORY_KEY, id);
+        } catch (e) {}
+      }
+
+      function applyEquipSelection(activeId) {
+        equipBtns.forEach(function (b) {
+          const isMatch = b.getAttribute('data-accessory') === activeId;
+          const label = b.querySelector('span');
+          if (isMatch) {
+            b.classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+            b.classList.add('bg-light-tertiary', 'border-2', 'border-light-primary');
+            if (label) {
+              label.classList.remove('text-light-on-surface');
+              label.classList.add('text-light-on-tertiary');
+            }
+          } else {
+            b.classList.remove('bg-light-tertiary', 'border-2', 'border-light-primary');
+            b.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+            if (label) {
+              label.classList.remove('text-light-on-tertiary');
+              label.classList.add('text-light-on-surface');
+            }
+          }
+        });
+      }
+
+      applyEquipSelection(getSavedAccessory());
+
+      equipBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const accessoryId = btn.getAttribute('data-accessory') || 'bubble-cap';
+          saveAccessory(accessoryId);
+          applyEquipSelection(accessoryId);
+
+          const labelEl = btn.querySelector('span');
+          const itemName = labelEl ? labelEl.textContent.trim() : 'Accessory';
+          showToast('Equipped ' + itemName + ' on Pip!');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
